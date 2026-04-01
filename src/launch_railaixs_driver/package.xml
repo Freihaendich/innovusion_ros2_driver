@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>launch_railaixs_driver</name>
+  <version>0.0.1</version>
+  <description>
+    A ROS2 package to provide launch and configuration files for local the lanelet2 based system components of the RailAIxs research projekt.
+  </description>
+
+  <maintainer email="julian.eichenbaum@alumni.fh-aachen.de">je6248s</maintainer>
+
+  <license>BSD-3-Clause</license>
+
+  <depend>ament_cmake</depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  
+  <!-- Runtime dependencies -->
+  <depend>rclcpp</depend>
+  <depend>launch</depend>
+
+  <!-- Test dependencies (if any) --> 
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <!-- Export ament package settings -->
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

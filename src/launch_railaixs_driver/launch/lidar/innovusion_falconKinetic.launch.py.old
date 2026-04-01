@@ -1,0 +1,47 @@
+from launch import LaunchDescription
+from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+import os
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch.actions import SetEnvironmentVariable
+
+def generate_launch_description():
+    # Verzeichnis abrufen, in dem die Parameterdateien gespeichert sind
+    package_share_directory = get_package_share_directory('launch_railaixs_driver')
+
+    # Pfad zur Parameterdatei definieren
+    default_config_file_path = os.path.join(package_share_directory, 'config', '/lidar/innovusion_falconKinetic.config.yaml')
+
+    # Launch-Argument zur Angabe des Konfigurationsdateipfads deklarieren
+    declare_config_file_path = DeclareLaunchArgument(
+        'innovusion_falconKinetic_config_file',
+        default_value=default_config_file_path,
+        description='Path to the configuration file for ROS 2 parameters'
+    )
+
+    # LaunchConfiguration für den dynamischen Konfigurationsdateipfad
+    config_file = LaunchConfiguration('innovusion_falconKinetic_config_file')
+
+    # Definition des Nodes unter Verwendung der Konfigurationsdatei
+    run_innovusion_publisher_node = Node(
+        package='innovusion',
+        executable='publisher',
+        name='innovusion_publisher',
+        parameters=[config_file],
+        output='screen',
+        # remappings=[
+        #     ('/output_topic', LaunchConfiguration('output_topic'))
+        # ],
+    )
+
+    return LaunchDescription([
+        # Setzen der Logfarbe
+        SetEnvironmentVariable(name='RCUTILS_COLORIZED_OUTPUT', value='1'),
+
+        # Deklaration des Konfigurationsdateipfads als Launch-Argument
+        declare_config_file_path,
+
+        # Starten des Nodes mit der angegebenen Konfigurationsdatei
+        run_innovusion_publisher_node
+    ])

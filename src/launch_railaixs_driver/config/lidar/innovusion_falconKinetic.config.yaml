@@ -1,0 +1,22 @@
+innovusion_publisher:
+  ros__parameters:
+    packets_mode: false
+    aggregate_num: 10
+    replay_rosbag: false
+    lidar_name: 'falcon'
+    frame_id: 'innovusion'
+    device_ip: '172.168.1.10'
+    port: 8010
+    reflectance_mode: true
+    multiple_return: 1
+    pcap_file: ''
+    udp_port: 8010
+    packet_rate: 10000
+    file_rewind: 0
+    name_value_pairs: ''
+    output_topic: 'iv_points'
+    lidar_log_limit: 'info'
+    max_range: 2000.0
+    min_range: 0.4
+    coordinate_mode: 0
+    continue_live: 1

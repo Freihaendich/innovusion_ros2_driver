@@ -1,0 +1,25 @@
+# ROS2 Parameter für CameraNode
+
+camera_node_4k16fps:
+  ros__parameters:
+    # GStreamer pipeline string
+    pipeline_description: >
+      nvv4l2camerasrc device=/dev/video0 ! video/x-raw(memory:NVMM), width=3840, height=2160, framerate=16/1 !
+      nvvidconv ! video/x-raw, format=BGRx ! videoconvert ! appsink name=sink2 max-buffers=1 drop=true sync=false
+      nvv4l2camerasrc device=/dev/video3 ! video/x-raw(memory:NVMM), width=3840, height=2160, framerate=16/1 !
+      nvvidconv ! video/x-raw, format=BGRx ! videoconvert ! appsink name=sink3 max-buffers=1 drop=true sync=false
+
+    # Names of the sinks in the pipeline
+    sink_names:
+      - "sink2"
+      - "sink3"
+
+    # ROS topics for publishing camera streams
+    topic_1_name: "/nileCam81_4k_1/image"
+    topic_2_name: "/nileCam81_4k_2/image"
+
+    # Optional additional parameters for debugging or quality settings can go here
+
+    camera_info_urls:
+      - "file:///home/$USER/railaixs_driver_ws/src/gst_stereo_cam_ros_driver/config/camera_info/example_camera.config.yaml"
+      - "file:///home/$USER/railaixs_driver_ws/src/gst_stereo_cam_ros_driver/config/camera_info/example_camera.config.yaml"
